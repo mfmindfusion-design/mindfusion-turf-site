@@ -296,74 +296,49 @@ img{max-width:100%;display:block}
 .fiches-header p{font-family:Arial,sans-serif;font-size:13px;color:rgba(255,255,255,.8)}
 
 .fiches-section{padding:30px 40px}
-.fiches-filter{
-  display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px;
-  align-items:center;
+.fx{max-width:900px;margin:0 auto;font-family:Arial,sans-serif}
+.fx-msg{text-align:center;color:var(--bx);font-size:15px;padding:24px 0}
+.fx-note{
+  background:#FFF4D6;border:2px solid var(--or);color:var(--bx);border-radius:10px;
+  padding:12px 16px;margin-bottom:18px;font-size:14px;line-height:1.5;
 }
-.flt-btn{
-  padding:7px 16px;border-radius:20px;font-family:Arial,sans-serif;
-  font-size:12px;font-weight:bold;letter-spacing:.5px;
-  background:var(--blanc);border:1px solid rgba(201,168,76,.3);
-  color:var(--bx);transition:.2s;
-}
-.flt-btn.active{background:var(--bx);color:var(--or2);border-color:var(--bx)}
-.flt-search{
-  margin-left:auto;display:flex;align-items:center;gap:8px;
-  background:var(--blanc);border:1px solid rgba(201,168,76,.3);
-  border-radius:20px;padding:6px 14px;
-}
-.flt-search input{border:none;outline:none;font-family:Arial,sans-serif;font-size:13px;width:140px;background:transparent}
-
-.horses-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px}
-.horse-card{
+.fx-card{
   background:var(--blanc);border-radius:var(--radius);overflow:hidden;
-  box-shadow:var(--shadow);border:1px solid rgba(201,168,76,.2);transition:.25s;
+  box-shadow:var(--shadow);border:1px solid rgba(201,168,76,.3);
 }
-.horse-card:hover{transform:translateY(-4px);box-shadow:0 10px 32px rgba(107,15,26,.15)}
-.horse-img{
-  height:140px;
+.fx-head{
   background:linear-gradient(135deg,var(--bx3) 0%,var(--bx) 100%);
-  display:flex;align-items:center;justify-content:center;
-  font-size:60px;position:relative;overflow:hidden;
+  padding:20px;border-bottom:2px solid var(--or);color:var(--blanc);
 }
-.horse-img::after{
-  content:'';position:absolute;bottom:0;left:0;right:0;height:40px;
-  background:linear-gradient(transparent,rgba(0,0,0,.4));
+.fx-course{font-size:14px;line-height:1.5;color:rgba(255,255,255,.85);margin-bottom:10px}
+.fx-course strong{display:block;font-size:16px;color:var(--or2)}
+.fx-nom{font-family:'Georgia',serif;font-size:24px;line-height:1.25;overflow-wrap:anywhere}
+.fx-num{
+  display:inline-block;background:var(--or);color:var(--bx);font-family:Arial,sans-serif;
+  font-size:15px;font-weight:bold;padding:3px 11px;border-radius:12px;margin-right:10px;vertical-align:middle;
 }
-.horse-img .num{
-  position:absolute;top:10px;left:10px;
-  background:var(--or);color:var(--bx);font-family:Arial,sans-serif;
-  font-size:12px;font-weight:bold;padding:3px 10px;border-radius:12px;
+.fx-etoiles{color:var(--or2);font-size:24px;letter-spacing:3px;margin-top:8px}
+.fx-body{padding:20px}
+.fx-avert{font-size:13px;line-height:1.5;color:var(--txt2);margin-bottom:16px}
+.fx-resume{font-size:15px;line-height:1.6;background:var(--gris);border-left:3px solid var(--or);border-radius:8px;padding:14px;white-space:pre-line}
+.fx-body h3{font-family:'Georgia',serif;font-size:17px;color:var(--bx);margin:24px 0 10px}
+.fx-infos{display:grid;grid-template-columns:1fr 1fr;column-gap:28px}
+.fx-infos div{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-bottom:1px solid rgba(201,168,76,.25);font-size:14px;line-height:1.4}
+.fx-infos dt{color:var(--txt2)}
+.fx-infos dd{font-weight:bold;text-align:right;min-width:0;overflow-wrap:anywhere}
+.fx-table{width:100%;border-collapse:collapse;font-size:14px}
+.fx-table th{background:var(--bx);color:var(--or2);text-align:left;padding:9px 10px;font-size:12px}
+.fx-table td{padding:9px 10px;border-bottom:1px solid rgba(201,168,76,.25)}
+@media(max-width:768px){
+  .fx-infos{grid-template-columns:1fr}
+  .fx-table thead{display:none}
+  .fx-table,.fx-table tbody,.fx-table tr{display:block}
+  .fx-table tr{background:var(--gris);border-radius:8px;padding:6px 12px;margin-bottom:10px}
+  .fx-table td{display:flex;justify-content:space-between;gap:14px;padding:7px 0;text-align:right;font-weight:bold;overflow-wrap:anywhere}
+  .fx-table td::before{content:attr(data-label);color:var(--txt2);font-weight:normal;text-align:left}
+  .fx-table td:last-child{border-bottom:none}
+  .fx-table td:empty{display:none}
 }
-.horse-body{padding:14px 16px}
-.horse-name{font-size:15px;font-weight:bold;color:var(--bx);margin-bottom:4px}
-.horse-meta{font-family:Arial,sans-serif;font-size:12px;color:var(--txt2);margin-bottom:10px}
-.horse-stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-bottom:12px}
-.hstat{text-align:center;background:var(--gris);border-radius:8px;padding:6px 4px}
-.hstat-v{font-size:15px;font-weight:bold;color:var(--bx);font-family:Arial,sans-serif}
-.hstat-l{font-size:9px;color:var(--txt2);letter-spacing:.5px;text-transform:uppercase;font-family:Arial,sans-serif}
-.horse-forme{display:flex;gap:4px;margin-bottom:12px;flex-wrap:wrap}
-.hforme-box{
-  width:26px;height:26px;border-radius:6px;display:flex;align-items:center;justify-content:center;
-  font-family:'Courier New',monospace;font-size:11px;font-weight:bold;
-}
-.hf-1{background:#FFF3D6;color:var(--bx);border:1px solid var(--or)}
-.hf-2{background:#E8F5EC;color:var(--vt);border:1px solid var(--vt3)}
-.hf-3{background:#FFF0F0;color:#C0392B;border:1px solid #F5B7B1}
-.hf-x{background:#F5F5F5;color:#999;border:1px solid #ddd}
-.horse-foot{
-  display:flex;align-items:center;justify-content:space-between;
-  padding-top:10px;border-top:1px solid var(--gris);
-}
-.horse-price{font-size:17px;font-weight:bold;color:var(--bx);font-family:Arial,sans-serif}
-.horse-price sub{font-size:11px;color:var(--txt2)}
-.btn-buy{
-  background:linear-gradient(135deg,var(--or),var(--or2));color:var(--bx);
-  border:none;padding:8px 16px;border-radius:20px;
-  font-family:Arial,sans-serif;font-size:12px;font-weight:bold;letter-spacing:.5px;
-  cursor:pointer;transition:.2s;
-}
-.btn-buy:hover{transform:scale(1.05)}
 
 /* ═══════════════════════════════════════
    PAGE PRONOSTICS DU JOUR
@@ -640,7 +615,6 @@ img{max-width:100%;display:block}
   .sel-rows{grid-template-columns:1fr}
   .stats-grid-3{grid-template-columns:1fr}
   .plans-grid{grid-template-columns:1fr}
-  .flt-search{display:none}
 }
 @media(max-width:480px){
   .hero-ctas{flex-direction:column;align-items:center}
@@ -1082,19 +1056,12 @@ img{max-width:100%;display:block}
 <section class="page" id="page-fiches">
   <div class="fiches-header">
     <h1>Fiches <span>Techniques</span></h1>
-    <p>Aperçu de la future présentation des fiches chevaux</p>
+    <p>Une vraie fiche cheval, en exemple</p>
   </div>
   <div class="fiches-section">
-    <div style="background:#FFF4D6;border:2px solid #C9A84C;color:#6B0F1A;border-radius:10px;padding:12px 16px;margin:0 auto 18px;max-width:900px;font-family:Arial,sans-serif;font-size:14px;line-height:1.5">🧪 <strong>Aperçu de démonstration.</strong> Les chevaux, les statistiques et les associations jockey / entraîneur ci-dessous sont <strong>fictifs</strong> : ils montrent seulement à quoi ressembleront les fiches. Les fiches ne sont pas encore en vente.</div>
-    <div class="fiches-filter">
-      <button class="flt-btn active" onclick="filterHorses('all',this)">Tous</button>
-      <button class="flt-btn" onclick="filterHorses('trot',this)">Trot</button>
-      <button class="flt-btn" onclick="filterHorses('galop',this)">Galop</button>
-      <button class="flt-btn" onclick="filterHorses('obstacle',this)">Obstacles</button>
-      <div class="flt-search">🔍 <input type="text" placeholder="Rechercher un cheval..." oninput="searchHorses(this.value)"/>
-      </div>
+    <div id="fiche-exemple" class="fx" aria-live="polite">
+      <p class="fx-msg">⏳ Chargement…</p>
     </div>
-    <div class="horses-grid" id="horses-grid"></div>
   </div>
 </section>
 
@@ -1190,7 +1157,7 @@ function navigate(page){
   document.querySelectorAll('[data-page="'+page+'"]').forEach(b=>b.classList.add('active'));
   window.scrollTo({top:0,behavior:'smooth'});
   if(page==='pronostics') chargerVraiPronostic();
-  if(page==='fiches') renderHorses();
+  if(page==='fiches') chargerFicheExemple();
 }
 
 function toggleMobileMenu(){
@@ -1278,233 +1245,144 @@ function showLogin(){
 }
 
 // ═══════════════════════════════
-// DATA & RENDER
+// FICHE D'EXEMPLE (lue depuis n8n)
+// Les données sont toujours posées avec textContent : jamais de HTML injecté.
 // ═══════════════════════════════
-const horsesData=[
-  {id:1,name:'ROYAL BORDEAUX',type:'trot',age:'6 ans',origine:'Varenne × Lady Red',
-   entraineur:'J. Martignon',jockey:'E. Hardouin',jockeyChange:false,
-   proprietaire:'Écurie Bel Avenir',couleurs:['#6B0F1A','#C9A84C'],
-   victoires:14,places:28,starts:52,
-   forme:[1,1,2,1,3],forme10:[3,5,1,2,1,1,2,1,4,1],
-   poids:61,oeileres:'Non',ferrure:'Normal',reposJours:14,distOptimale:'2700m',
-   statsEntraineur:{hippo:'Vincennes',victoires:18,courses:62,pct:29},
-   statsJockey:{hippo:'Vincennes',victoires:24,courses:80,pct:30},
-   emoji:'🏇'},
-  {id:2,name:'GOLDEN STRIDE',type:'galop',age:'4 ans',origine:'Frankel × Gold Mine',
-   entraineur:'A. Fabre',jockey:'C. Soumillon',jockeyChange:false,
-   proprietaire:'Godolphin Racing',couleurs:['#003087','#87CEEB'],
-   victoires:8,places:15,starts:24,
-   forme:[2,3,1,2,1],forme10:[4,2,3,1,2,1,3,2,1,2],
-   poids:58.5,oeileres:'Premier emploi',ferrure:'Changement',reposJours:21,distOptimale:'1600m',
-   statsEntraineur:{hippo:'Longchamp',victoires:31,courses:95,pct:33},
-   statsJockey:{hippo:'Longchamp',victoires:42,courses:130,pct:32},
-   emoji:'🐎'},
-  {id:3,name:'VERT GAZON',type:'galop',age:'5 ans',origine:'Galileo × Green Star',
-   entraineur:'J. Bary',jockey:'M. Guyon',jockeyChange:true,jockeyPrecedent:'F. Blondel',
-   proprietaire:'H. H. Aga Khan',couleurs:['#006400','#FF0000'],
-   victoires:11,places:22,starts:40,
-   forme:[3,2,3,1,2],forme10:[6,3,2,3,1,2,4,3,2,1],
-   poids:57,oeileres:'Oui',ferrure:'Normal',reposJours:10,distOptimale:'2000m',
-   statsEntraineur:{hippo:'Chantilly',victoires:22,courses:78,pct:28},
-   statsJockey:{hippo:'Chantilly',victoires:19,courses:72,pct:26},
-   emoji:'🏇'},
-  {id:4,name:'ÉTOILE FILANTE',type:'obstacle',age:'7 ans',origine:'Network × Luna Belle',
-   entraineur:'P. Cherel',jockey:'O. Peslier',jockeyChange:false,
-   proprietaire:'Mme. C. Dumont',couleurs:['#FFD700','#000080'],
-   victoires:9,places:18,starts:38,
-   forme:[5,4,2,3,1],forme10:[7,5,4,2,3,1,6,4,2,3],
-   poids:62,oeileres:'Oui',ferrure:'Changement',reposJours:28,distOptimale:'3200m',
-   statsEntraineur:{hippo:'Auteuil',victoires:14,courses:55,pct:25},
-   statsJockey:{hippo:'Auteuil',victoires:16,courses:60,pct:27},
-   emoji:'🐴'},
-  {id:5,name:'DARK HORSE',type:'trot',age:'5 ans',origine:'Ready Cash × Midnight',
-   entraineur:'Y. Duvaldestin',jockey:'A. Lemaitre',jockeyChange:true,jockeyPrecedent:'R. Desmigneux',
-   proprietaire:'Y. Duvaldestin',couleurs:['#1C1C1C','#808080'],
-   victoires:6,places:14,starts:30,
-   forme:[6,7,4,5,2],forme10:[9,6,7,4,5,2,8,5,4,3],
-   poids:59,oeileres:'Non',ferrure:'Normal',reposJours:7,distOptimale:'2150m',
-   statsEntraineur:{hippo:'Vincennes',victoires:8,courses:40,pct:20},
-   statsJockey:{hippo:'Vincennes',victoires:11,courses:50,pct:22},
-   emoji:'🏇'},
-  {id:6,name:'BELLE VICTOIRE',type:'galop',age:'4 ans',origine:'Sea The Stars × Victory',
-   entraineur:'H. de Nicolay',jockey:'T. Piccone',jockeyChange:false,
-   proprietaire:'Baron de Rothschild',couleurs:['#FFFF00','#000000'],
-   victoires:5,places:12,starts:20,
-   forme:[1,2,1,3,2],forme10:[3,1,2,1,3,2,1,2,1,1],
-   poids:56,oeileres:'Non',ferrure:'Normal',reposJours:18,distOptimale:'1400m',
-   statsEntraineur:{hippo:'Longchamp',victoires:9,courses:38,pct:24},
-   statsJockey:{hippo:'Longchamp',victoires:15,courses:58,pct:26},
-   emoji:'🐎'},
-  {id:7,name:'CHAMPION DU NORD',type:'trot',age:'8 ans',origine:'Jag de Bellouet × Nordic',
-   entraineur:'R. Martens',jockey:'B. Goop',jockeyChange:false,
-   proprietaire:'Nordic Stables',couleurs:['#003087','#FFFFFF'],
-   victoires:22,places:35,starts:80,
-   forme:[2,1,1,2,1],forme10:[2,1,2,1,1,2,1,3,1,2],
-   poids:63,oeileres:'Oui',ferrure:'Normal',reposJours:12,distOptimale:'2600m',
-   statsEntraineur:{hippo:'Vincennes',victoires:28,courses:90,pct:31},
-   statsJockey:{hippo:'Vincennes',victoires:35,courses:110,pct:32},
-   emoji:'🏇'},
-  {id:8,name:'FLASH ROYAL',type:'obstacle',age:'6 ans',origine:'Poliglote × Flash Star',
-   entraineur:'G. Macaire',jockey:'J. Reveley',jockeyChange:true,jockeyPrecedent:'N. Fehily',
-   proprietaire:'Mme. P. Macaire',couleurs:['#FF4500','#FFFFFF'],
-   victoires:7,places:16,starts:32,
-   forme:[3,4,2,1,3],forme10:[5,3,4,2,1,3,4,3,2,4],
-   poids:60,oeileres:'Premier emploi',ferrure:'Changement',reposJours:35,distOptimale:'3600m',
-   statsEntraineur:{hippo:'Auteuil',victoires:20,courses:70,pct:29},
-   statsJockey:{hippo:'Auteuil',victoires:12,courses:48,pct:25},
-   emoji:'🐴'},
-];
-
-function formeClass(n){
-  if(n===1)return'hf-1';
-  if(n===2)return'hf-2';
-  if(n===3)return'hf-3';
-  return'hf-x';
+const URL_FICHE='https://n8n.srv1241194.hstgr.cloud/webhook/fiche-exemple';
+let ficheChargee=false;
+function fxVide(v){return v==null||typeof v==='object'||String(v).trim()===''}
+function fxEl(tag,cls,txt){
+  const e=document.createElement(tag);
+  if(cls) e.className=cls;
+  if(txt!=null) e.textContent=txt;
+  return e;
 }
-function formeColor(n){
-  if(n===1)return'#C9A84C';  // or = 1er
-  if(n===2)return'#2EAA4A';  // vert = 2e
-  if(n===3)return'#3A7BD5';  // bleu = 3e
-  return'#C0392B';            // rouge = 4e et +
+function fxTexte(v){
+  if(fxVide(v)) return '';
+  if(typeof v==='boolean') return v?'Oui':'Non';
+  if(typeof v==='number') return v.toLocaleString('fr-FR');
+  return String(v).trim();
 }
-
-// ─── Sparkline SVG ───
-function buildSparkline(f10){
-  if(!f10||!f10.length)return'';
-  const W=160,H=36,pad=4;
-  const max=Math.max(...f10),min=1;
-  const range=Math.max(max-min,1);
-  const pts=f10.map((v,i)=>{
-    const x=pad+i*(W-pad*2)/(f10.length-1);
-    // invert: position 1 = top, high pos = bottom
-    const y=H-pad-(( (v-min)/range )*(H-pad*2));
-    return[x,y];
+function fxAvec(v,unite){const t=fxTexte(v);return t&&t+unite}
+function fxCompte(v,mot){const t=fxTexte(v);return t&&t+' '+mot+(Number(v)>1?'s':'')}
+function fxJoindre(liste,sep){return liste.filter(Boolean).join(sep)}
+function fxSexe(v){
+  const t=fxTexte(v);
+  return {HONGRES:'Hongre',MALES:'Mâle',FEMELLES:'Femelle'}[t.toUpperCase()]||t;
+}
+function fxReussite(r){
+  r=r||{};
+  const taux=fxJoindre([fxAvec(r.v,' % de victoires'),fxAvec(r.p,' % dans les 3 premiers')],', ');
+  const base=fxJoindre([fxCompte(r.courses,'course'),fxAvec(r.jours,' jours')],' en ');
+  return taux&&taux+(base?' ('+base+')':'');
+}
+function fxInfos(corps,titre,lignes){
+  const pleines=lignes.filter(l=>l[1]);
+  if(!pleines.length) return;
+  corps.append(fxEl('h3','',titre));
+  const dl=fxEl('dl','fx-infos');
+  pleines.forEach(([nom,val])=>{
+    const d=fxEl('div');
+    d.append(fxEl('dt','',nom),fxEl('dd','',val));
+    dl.append(d);
   });
-  const path='M'+pts.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' L');
-  const area='M'+pts[0][0].toFixed(1)+','+(H-pad)+' L'+pts.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' L')+' L'+pts[pts.length-1][0].toFixed(1)+','+(H-pad)+' Z';
-  const dots=pts.map((p,i)=>`<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="3" fill="${formeColor(f10[i])}" stroke="#fff" stroke-width="1"/>`).join('');
-  // tendance
-  const firstHalf=f10.slice(0,5).reduce((a,b)=>a+b,0)/5;
-  const secHalf=f10.slice(5).reduce((a,b)=>a+b,0)/5;
-  const diff=firstHalf-secHalf; // lower is better (position 1=best)
-  let tend,tendClass;
-  if(diff>1){tend='📈 En progression';tendClass='tend-hausse';}
-  else if(diff<-1){tend='📉 En baisse';tendClass='tend-baisse';}
-  else{tend='➡️ Stable';tendClass='tend-stable';}
-  return `<div class="sparkline-wrap">
-    <div class="sparkline-title">
-      <span>Forme 10 dernières courses</span>
-      <span class="tendance-badge ${tendClass}">${tend}</span>
-    </div>
-    <svg class="sparkline-svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">
-      <defs>
-        <linearGradient id="spkg${f10[0]}" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#C9A84C" stop-opacity=".25"/>
-          <stop offset="100%" stop-color="#C9A84C" stop-opacity="0"/>
-        </linearGradient>
-      </defs>
-      <path d="${area}" fill="url(#spkg${f10[0]})" />
-      <path d="${path}" stroke="#C9A84C" stroke-width="1.5" fill="none" stroke-linejoin="round"/>
-      ${dots}
-    </svg>
-    <div class="forme-legend">
-      <div class="forme-legend-item"><div class="fl-dot" style="background:#C9A84C"></div>1er</div>
-      <div class="forme-legend-item"><div class="fl-dot" style="background:#2EAA4A"></div>2e</div>
-      <div class="forme-legend-item"><div class="fl-dot" style="background:#3A7BD5"></div>3e</div>
-      <div class="forme-legend-item"><div class="fl-dot" style="background:#C0392B"></div>4e+</div>
-    </div>
-  </div>`;
+  corps.append(dl);
 }
-
-function ferBadge(f){
-  if(f==='Changement')return`<span class="badge-change">⚠️ Changement</span>`;
-  return`<span style="font-family:Arial,sans-serif;font-size:12px;font-weight:bold;color:var(--vt)">Normal</span>`;
+function fxTableau(corps,courses){
+  const lignes=(Array.isArray(courses)?courses:[]).filter(c=>c&&typeof c==='object');
+  const cols=[
+    ['Date',c=>fxTexte(c.date)],['Hippodrome',c=>fxTexte(c.hippodrome)],
+    ['Distance',c=>fxAvec(c.distance,' m')],['Place',c=>fxTexte(c.place)],
+    ['Jockey',c=>fxTexte(c.jockey)],['Vainqueur',c=>fxTexte(c.vainqueur)]
+  ].filter(([,lire])=>lignes.some(lire));
+  if(!cols.length) return;
+  corps.append(fxEl('h3','','Dernières courses'));
+  const table=fxEl('table','fx-table'),thead=fxEl('thead'),tbody=fxEl('tbody'),tete=fxEl('tr');
+  cols.forEach(([nom])=>tete.append(fxEl('th','',nom)));
+  thead.append(tete);
+  lignes.forEach(c=>{
+    if(!cols.some(([,lire])=>lire(c))) return;
+    const tr=fxEl('tr');
+    cols.forEach(([nom,lire])=>{
+      const td=fxEl('td','',lire(c));
+      td.dataset.label=nom;
+      tr.append(td);
+    });
+    tbody.append(tr);
+  });
+  table.append(thead,tbody);
+  corps.append(table);
 }
-function oeilBadge(o){
-  if(o==='Premier emploi')return`<span class="badge-premier">🆕 1er emploi</span>`;
-  if(o==='Oui')return`<span style="color:var(--bx);font-weight:bold;font-family:Arial,sans-serif;font-size:12px">Oui</span>`;
-  return`<span style="color:#999;font-family:Arial,sans-serif;font-size:12px">Non</span>`;
+function afficherFiche(box,d){
+  const f=d.fiche||{},carriere=f.carriere||{},gains=f.gains_euros||{};
+  const partants=fxTexte(d.nb_partants);
+  const note=fxEl('div','fx-note',"Fiche d'exemple. Les autres fiches"+(partants?' des '+partants+' partants':'')+' seront bientôt disponibles.');
+
+  const head=fxEl('div','fx-head'),course=fxEl('div','fx-course');
+  const j=/^(\d{2})(\d{2})(\d{4})$/.exec(fxTexte(d.jour));
+  if(!fxVide(d.course)) course.append(fxEl('strong','',fxTexte(d.course)));
+  course.append(fxJoindre([j&&j[1]+'/'+j[2]+'/'+j[3],fxTexte(d.heure),fxTexte(d.hippodrome),fxCompte(d.nb_partants,'partant')],' · '));
+  const nom=fxEl('h2','fx-nom');
+  if(!fxVide(d.numero)) nom.append(fxEl('span','fx-num','N° '+fxTexte(d.numero)));
+  nom.append(fxTexte(d.nom));
+  head.append(course,nom);
+  const n=Number(d.etoiles);
+  if(Number.isInteger(n)&&n>=1&&n<=5){
+    const et=fxEl('div','fx-etoiles','★'.repeat(n)+'☆'.repeat(5-n));
+    et.setAttribute('role','img');
+    et.setAttribute('aria-label',n+' étoile'+(n>1?'s':'')+' sur 5');
+    head.append(et);
+  }
+
+  const corps=fxEl('div','fx-body');
+  corps.append(fxEl('p','fx-avert','Les étoiles sont un indicateur calculé automatiquement, pas une garantie de résultat.'));
+  if(!fxVide(d.resume)) corps.append(fxEl('p','fx-resume',fxTexte(d.resume)));
+  fxInfos(corps,'Le cheval',[
+    ['Âge',fxCompte(f.age,'an')],['Sexe',fxSexe(f.sexe)],
+    ['Père',fxTexte(f.pere)],['Mère',fxTexte(f.mere)],['Père de la mère',fxTexte(f.pere_de_la_mere)],
+    ['Propriétaire',fxTexte(f.proprietaire)],['Éleveur',fxTexte(f.eleveur)]
+  ]);
+  fxInfos(corps,'Pour cette course',[
+    ['Cote',fxTexte(f.cote)],['Favori',fxTexte(f.favori)],
+    ['Distance de départ',fxAvec(f.distance_depart,' m')],['Poids',fxAvec(f.poids,' kg')],['Corde',fxTexte(f.corde)],
+    ['Œillères',fxTexte(f.oeilleres)],['Ferrure',fxTexte(f.ferrure)]
+  ]);
+  fxInfos(corps,'Jockey et entraîneur',[
+    ['Jockey',fxTexte(f.jockey)],
+    ['Réussite du jockey',fxReussite(f.reussite_jockey)],
+    ['Entraîneur',fxTexte(f.entraineur)],['Réussite de l\'entraîneur',fxReussite(f.reussite_entraineur)],
+    ['Rang de l\'entraîneur (trot)',fxTexte(f.rang_entraineur_trot)],
+    ['Rang de l\'entraîneur (galop, classement maison)',fxTexte(f.rang_entraineur_galop_maison)]
+  ]);
+  fxInfos(corps,'Carrière et gains',[
+    ['Musique',fxTexte(f.musique)],
+    ['Courses',fxTexte(carriere.courses)],['Victoires',fxTexte(carriere.victoires)],['Places',fxTexte(carriere.places)],
+    ['Gains en carrière',fxAvec(gains.carriere,' €')],['Gains cette année',fxAvec(gains.annee,' €')],
+    ['Gains l\'année précédente',fxAvec(gains.annee_precedente,' €')]
+  ]);
+  fxTableau(corps,f.dernieres_courses);
+
+  const carte=fxEl('article','fx-card');
+  carte.append(head,corps);
+  box.replaceChildren(note,carte);
 }
-function jckBadge(h){
-  if(h.jockeyChange)return`<span class="badge-jck-change">🔄 Changement</span> <span style="font-size:10px;color:#999;font-family:Arial,sans-serif">(ex: ${h.jockeyPrecedent})</span>`;
-  return`<span style="color:var(--vt);font-weight:bold;font-family:Arial,sans-serif;font-size:12px">Inchangé</span>`;
+async function chargerFicheExemple(){
+  if(ficheChargee) return;
+  const box=document.getElementById('fiche-exemple');
+  const stop=new AbortController(),minuteur=setTimeout(()=>stop.abort(),15000);
+  try{
+    const r=await fetch(URL_FICHE,{cache:'no-store',signal:stop.signal});
+    if(!r.ok) throw new Error('HTTP '+r.status);
+    const d=await r.json();
+    if(!d||d.disponible!==true||fxVide(d.nom)) throw new Error('fiche indisponible');
+    afficherFiche(box,d);
+    ficheChargee=true;
+  }catch(e){
+    if(!ficheChargee) box.replaceChildren(fxEl('p','fx-msg',"Fiche d'exemple bientôt disponible."));
+  }finally{
+    clearTimeout(minuteur);
+  }
 }
-function couleurSwatches(cols){
-  return cols.map(c=>`<span class="couleur-swatch" style="background:${c}"></span>`).join('');
-}
-
-let currentHorses=horsesData;
-function renderHorses(list){
-  const g=document.getElementById('horses-grid');
-  if(!g)return;
-  const h=list||currentHorses;
-  g.innerHTML=h.map(horse=>`
-  <div class="horse-card" data-type="${horse.type}">
-    <div class="horse-img">
-      <span class="num">#${horse.id}</span>
-      ${horse.emoji}
-    </div>
-    <div class="horse-body">
-      <div class="horse-name">${horse.name}${horse.jockeyChange?'<span class="badge-jck-change" style="margin-left:6px;font-size:9px">🔄 Jockey</span>':''}</div>
-      <div class="horse-meta">${horse.type.charAt(0).toUpperCase()+horse.type.slice(1)} · ${horse.age} · ${horse.origine}</div>
-
-      <div class="horse-stats">
-        <div class="hstat"><div class="hstat-v">${horse.victoires}</div><div class="hstat-l">Victoires</div></div>
-        <div class="hstat"><div class="hstat-v">${horse.places}</div><div class="hstat-l">Placés</div></div>
-        <div class="hstat"><div class="hstat-v">${Math.round(horse.victoires/horse.starts*100)}%</div><div class="hstat-l">Win%</div></div>
-      </div>
-
-      ${buildSparkline(horse.forme10)}
-
-      <div class="horse-forme" style="margin-bottom:12px">
-        ${horse.forme.map(f=>`<div class="hforme-box ${formeClass(f)}">${f}</div>`).join('')}
-        <span style="font-family:Arial,sans-serif;font-size:10px;color:#999;align-self:center;margin-left:4px">← récent (5)</span>
-      </div>
-
-      <div class="horse-details-grid">
-        <div class="hdet"><span class="hdet-ico">⚖️</span><div class="hdet-content"><div class="hdet-lbl">Poids</div><div class="hdet-val">${horse.poids} kg</div></div></div>
-        <div class="hdet"><span class="hdet-ico">🎯</span><div class="hdet-content"><div class="hdet-lbl">Dist. optimale</div><div class="hdet-val">${horse.distOptimale}</div></div></div>
-        <div class="hdet"><span class="hdet-ico">😎</span><div class="hdet-content"><div class="hdet-lbl">Œillères</div><div class="hdet-val">${oeilBadge(horse.oeileres)}</div></div></div>
-        <div class="hdet"><span class="hdet-ico">🔧</span><div class="hdet-content"><div class="hdet-lbl">Ferrure</div><div class="hdet-val">${ferBadge(horse.ferrure)}</div></div></div>
-        <div class="hdet" style="grid-column:1/-1"><span class="hdet-ico">💤</span><div class="hdet-content"><div class="hdet-lbl">Repos depuis dernière course</div><div class="hdet-val">${horse.reposJours} jours</div></div></div>
-      </div>
-
-      <div class="horse-details-grid" style="grid-template-columns:1fr">
-        <div class="hdet"><span class="hdet-ico">🏇</span><div class="hdet-content"><div class="hdet-lbl">Jockey</div><div class="hdet-val">${horse.jockey} ${horse.jockeyChange?'<span class="badge-jck-change">🔄</span>':''}</div></div></div>
-      </div>
-      ${horse.jockeyChange?`<div style="font-family:Arial,sans-serif;font-size:11px;color:#E67E22;margin-bottom:8px">⚠️ Changement de jockey (ex : ${horse.jockeyPrecedent})</div>`:''}
-
-      <div class="horse-pro-section">
-        <div class="horse-pro-title">📊 Stats Entraîneur · ${horse.statsEntraineur.hippo}</div>
-        <div class="horse-pro-row"><span>🏋️ ${horse.entraineur}</span><span><span class="hippo-winpct">${horse.statsEntraineur.pct}%</span> · ${horse.statsEntraineur.victoires}V / ${horse.statsEntraineur.courses} courses</span></div>
-        <div class="horse-pro-title" style="margin-top:8px">📊 Stats Jockey · ${horse.statsJockey.hippo}</div>
-        <div class="horse-pro-row"><span>🎽 ${horse.jockey}</span><span><span class="hippo-winpct">${horse.statsJockey.pct}%</span> · ${horse.statsJockey.victoires}V / ${horse.statsJockey.courses} courses</span></div>
-        <div class="horse-pro-title" style="margin-top:8px">🏠 Propriétaire</div>
-        <div class="horse-pro-row">
-          <span>${horse.proprietaire}</span>
-          <span class="prop-couleurs">${couleurSwatches(horse.couleurs)}</span>
-        </div>
-      </div>
-
-      <div class="horse-foot">
-        <div class="horse-price" style="font-size:13px">Exemple fictif</div>
-        <button class="btn-buy" onclick="buyHorse('${horse.name}')">Bientôt</button>
-      </div>
-    </div>
-  </div>`).join('');
-}
-
-function filterHorses(type,btn){
-  document.querySelectorAll('.flt-btn').forEach(b=>b.classList.remove('active'));
-  btn.classList.add('active');
-  currentHorses=type==='all'?horsesData:horsesData.filter(h=>h.type===type);
-  renderHorses();
-}
-function searchHorses(q){
-  const filtered=horsesData.filter(h=>h.name.toLowerCase().includes(q.toLowerCase()));
-  renderHorses(filtered);
-}
-function buyHorse(name){showToast('🧪 Les fiches chevaux ne sont pas encore disponibles.')}
 
 // ═══════════════════════════════
 // PRONOSTICS
