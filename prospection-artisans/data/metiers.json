@@ -1,0 +1,97 @@
+{
+  "couvreur": {
+    "nom": "couvreur",
+    "titre": "Couvreur",
+    "services": [
+      "Recherche et réparation de fuite de toiture",
+      "Réfection et remplacement de couverture (tuiles, ardoises)",
+      "Nettoyage et démoussage de toit",
+      "Zinguerie et gouttières"
+    ],
+    "accroche": "Une fuite, des tuiles déplacées, une toiture à refaire ? Parlons de votre toit.",
+    "zone": "Secteur d'intervention",
+    "cherche": [
+      "Urgence : fuite de toiture",
+      "Devis pour des travaux de toiture",
+      "Voir des photos avant / après"
+    ],
+    "objet": "Votre toiture",
+    "couleur": "#8a3b22"
+  },
+  "plombier": {
+    "nom": "plombier",
+    "titre": "Plombier",
+    "services": [
+      "Dépannage de fuite d'eau",
+      "Débouchage de canalisations",
+      "Remplacement de chauffe-eau",
+      "Installation de salle de bain et sanitaires"
+    ],
+    "accroche": "Fuite, canalisation bouchée, plus d'eau chaude ? Appelez.",
+    "zone": "Zone de dépannage",
+    "cherche": [
+      "Urgence : fuite ou dégât des eaux",
+      "Devis pour une installation",
+      "Voir des photos avant / après"
+    ],
+    "objet": "Votre plomberie",
+    "couleur": "#1565a0"
+  },
+  "electricien": {
+    "nom": "electricien",
+    "titre": "Électricien",
+    "services": [
+      "Dépannage de panne et de disjonction",
+      "Mise aux normes du tableau électrique",
+      "Installation de prises et d'éclairage",
+      "Rénovation électrique"
+    ],
+    "accroche": "Panne, disjoncteur qui saute, tableau à mettre aux normes ?",
+    "zone": "Zone d'intervention",
+    "cherche": [
+      "Urgence : panne de courant",
+      "Devis pour des travaux électriques",
+      "Voir des photos avant / après"
+    ],
+    "objet": "Votre électricité",
+    "couleur": "#7a5b00"
+  },
+  "menuisier": {
+    "nom": "menuisier",
+    "titre": "Menuisier",
+    "services": [
+      "Pose de fenêtres et de portes",
+      "Placards et dressings sur mesure",
+      "Escaliers et parquets",
+      "Réparation de boiseries et de volets"
+    ],
+    "accroche": "Un projet en bois, sur mesure ou à réparer ?",
+    "zone": "Zone de chantier",
+    "cherche": [
+      "Devis pour du sur-mesure",
+      "Réparation rapide d'une porte ou d'un volet",
+      "Voir des photos avant / après"
+    ],
+    "objet": "Vos menuiseries",
+    "couleur": "#6b4a2b"
+  },
+  "paysagiste": {
+    "nom": "paysagiste",
+    "titre": "Paysagiste",
+    "services": [
+      "Création et aménagement de jardin",
+      "Taille de haies et élagage léger",
+      "Tonte et entretien régulier",
+      "Terrasses, allées et clôtures"
+    ],
+    "accroche": "Un jardin à créer, à remettre en état ou à entretenir ?",
+    "zone": "Secteur d'intervention",
+    "cherche": [
+      "Devis pour un aménagement",
+      "Entretien régulier",
+      "Voir des photos avant / après"
+    ],
+    "objet": "Votre jardin",
+    "couleur": "#2f6b35"
+  }
+}

@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Artisans sans site</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:16px;font:15px/1.45 system-ui,sans-serif;color:#1d232b;background:#f6f5f2}
+h1{font-size:1.4rem;margin:0 0 12px}
+.bloc{background:#fff;border:1px solid #ddd8ce;border-radius:8px;padding:12px;margin-bottom:12px}
+label{display:inline-flex;flex-direction:column;font-size:.8rem;margin:0 8px 8px 0}
+input,select,button,textarea{font:inherit;padding:7px;border:1px solid #bbb;border-radius:6px;background:#fff}
+button{cursor:pointer;background:#24435f;color:#fff;border-color:#24435f}
+button.clair{background:#fff;color:#24435f}
+button:disabled{opacity:.5;cursor:default}
+.defile{overflow-x:auto}
+table{width:100%;border-collapse:collapse;background:#fff}
+th,td{text-align:left;padding:8px;border-bottom:1px solid #eee;vertical-align:top}
+.etiquette{display:inline-block;border-radius:10px;padding:1px 8px;font-size:.8rem;background:#fde2c8;white-space:nowrap}
+.vrai_site{background:#ddd}
+.petit{font-size:.8rem;color:#666}
+textarea{width:100%;margin:4px 0}
+#message{font-weight:600;min-height:1.4em}
+</style>
+</head>
+<body>
+<h1>Artisans sans vrai site</h1>
+<p id="message" role="status"></p>
+
+<details class="bloc"><summary>Mes réglages (mon nom, mon numéro, mon prix)</summary>
+<form id="reglages">
+<label>Mon nom<input name="nom"></label><label>Mon entreprise<input name="entreprise"></label>
+<label>Mon téléphone<input name="telephone"></label><label>Mon mail<input name="email"></label>
+<label>Prix de mise en ligne (€)<input name="prix" placeholder="200 — vide = pas de prix"></label>
+<label>Prix par mois (€)<input name="mensuel"></label>
+<label>Adresse web des maquettes (si tu les héberges)<input name="url_base" size="34"></label>
+<button>Enregistrer</button>
+</form></details>
+
+<form id="recherche" class="bloc">
+<label>Métier<select name="metier"></select></label>
+<label>Ville<input name="ville" required></label>
+<label>Rayon (km)<input name="rayon" type="number" value="15" min="1" max="100"></label>
+<label>Fiches max<input name="maximum" type="number" value="60" min="1" max="60"></label>
+<button id="chercher">Chercher sur Google Places</button>
+<label>ou importer un CSV Outscraper<input type="file" id="csv" accept=".csv,text/csv"></label>
+<div id="sanscle" class="petit" hidden>Pas de clé Google : la recherche est désactivée, l'import CSV fonctionne.</div>
+</form>
+
+<div class="bloc">
+<label>Afficher<select id="filtre"><option value="">Tout</option><option value="sans">Sans vrai site</option>
+<option value="aucun_site">Aucun site</option><option value="reseau_social_seulement">Réseau / annuaire seulement</option>
+<option value="site_mort">Site mort</option><option value="vrai_site">Vrai site</option></select></label>
+<label>Métier<select id="filtremetier"><option value="">Tous</option></select></label>
+<label>Statut<select id="filtrestatut"><option value="">Tous</option></select></label>
+<label>Nom ou ville<input id="texte"></label>
+<button id="generer">Générer les maquettes</button>
+<button id="export" class="clair">Exporter en CSV</button>
+<span id="compte" class="petit"></span>
+</div>
+
+<div class="defile bloc"><table>
+<thead><tr><th><input type="checkbox" id="tous" aria-label="Tout cocher"></th><th>Nom</th><th>Téléphone</th>
+<th>Adresse</th><th>Classe</th><th>Note</th><th>Liens</th><th>Statut</th><th>Textes</th></tr></thead>
+<tbody id="lignes"></tbody></table></div>
+
+<script>
+const CLASSES = {aucun_site:"Aucun site", reseau_social_seulement:"Réseau seulement", site_mort:"Site mort", vrai_site:"Vrai site"};
+const $ = s => document.querySelector(s);
+let etat = {fiches: []}, visibles = [];
+const coches = new Set(), ouverts = new Set();
+
+function el(balise, attributs = {}, ...enfants) {
+  const e = Object.assign(document.createElement(balise), attributs);
+  e.append(...enfants);
+  return e;
+}
+const dire = t => $("#message").textContent = t;
+
+async function api(chemin, corps) {
+  const r = await fetch("/api/" + chemin, corps && {method: "POST",
+    headers: {"X-Local": "1", "Content-Type": "application/json"}, body: JSON.stringify(corps)});
+  const d = await r.json();
+  if (!r.ok) throw new Error(d.erreur);
+  return d;
+}
+async function faire(action) {
+  try { const d = await action(); await charger(); if (d && d.message) dire(d.message); }
+  catch (e) { dire("Erreur : " + e.message); }
+}
+
+async function charger() {
+  etat = await api("etat");
+  const f = $("#recherche"), fm = $("#filtremetier"), fs = $("#filtrestatut");
+  if (!f.metier.options.length) {
+    for (const [k, nom] of Object.entries(etat.metiers)) { f.metier.add(new Option(nom, k)); fm.add(new Option(nom, k)); }
+    for (const s of etat.statuts.filter(Boolean)) fs.add(new Option(s, s));
+    for (const [k, v] of Object.entries(etat.reglages)) if ($("#reglages")[k]) $("#reglages")[k].value = v;
+  }
+  $("#chercher").disabled = !etat.cle_google;
+  $("#sanscle").hidden = etat.cle_google;
+  afficher();
+}
+
+function bouton(libelle, texte) {
+  return el("button", {type: "button", className: "clair", textContent: libelle, onclick: async () => {
+    try { await navigator.clipboard.writeText(texte); dire(libelle + " : fait."); }
+    catch { dire("Copie impossible : sélectionne le texte à la main."); }
+  }});
+}
+function bloc(titre, texte, libelle) {
+  return el("div", {}, el("strong", {textContent: titre}),
+    el("textarea", {readOnly: true, value: texte, rows: Math.min(8, Math.ceil(texte.length / 45) + 1)}), bouton(libelle, texte));
+}
+function lien(texte, href) {
+  return el("div", {}, el("a", {href, textContent: texte, target: "_blank", rel: "noopener noreferrer"}));
+}
+
+function afficher() {
+  const classe = $("#filtre").value, metier = $("#filtremetier").value, statut = $("#filtrestatut").value;
+  const cherche = $("#texte").value.toLowerCase();
+  visibles = etat.fiches.filter(f =>
+    (!classe || (classe === "sans" ? f.classe !== "vrai_site" : f.classe === classe)) &&
+    (!metier || f.metier === metier) && (!statut || f.statut === statut) &&
+    (f.nom + " " + f.ville).toLowerCase().includes(cherche));
+  $("#lignes").replaceChildren(...visibles.flatMap(ligne));
+  $("#compte").textContent = visibles.length + " ligne(s)";
+}
+
+function ligne(f) {
+  const sans = f.classe !== "vrai_site";
+  const coche = el("input", {type: "checkbox", disabled: !sans, checked: coches.has(f.id), ariaLabel: "Cocher " + f.nom,
+    onchange: e => e.target.checked ? coches.add(f.id) : coches.delete(f.id)});
+  const statut = el("select", {ariaLabel: "Statut", onchange: e => faire(() => api("statut", {id: f.id, statut: e.target.value}))});
+  for (const s of etat.statuts) statut.add(new Option(s || "—", s, false, s === f.statut));
+  const liens = el("td");
+  if (/^https?:\/\//.test(f.url_fiche)) liens.append(lien("Fiche Google", f.url_fiche));
+  if (f.maquette) liens.append(lien("Maquette", `/sites/${f.id}/`));
+  const note = f.note == null ? "" : `${String(f.note).replace(".", ",")}/5 (${f.nb_avis ?? "?"})`;
+  const tel = f.telephone ? el("a", {href: "tel:" + f.telephone.replace(/[^\d+]/g, ""), textContent: f.telephone}) : "";
+  const zoneTextes = el("td");
+  const rangee = el("tr", {}, el("td", {}, coche),
+    el("td", {}, el("strong", {textContent: f.nom}), el("div", {className: "petit", textContent: etat.metiers[f.metier] + (f.exemple ? " · exemple" : "")})),
+    el("td", {}, tel), el("td", {textContent: f.adresse}),
+    el("td", {}, el("span", {className: "etiquette " + f.classe, textContent: CLASSES[f.classe]}),
+      el("div", {className: "petit", textContent: f.note_verif || ""})),
+    el("td", {textContent: note}), liens, el("td", {}, statut), zoneTextes);
+  if (!f.textes) return [rangee];
+  const t = f.textes;
+  const detail = el("tr", {hidden: !ouverts.has(f.id)}, el("td", {colSpan: 9},
+    bloc("SMS", t.sms, "Copier le SMS"), bloc("Objet du mail", t.mail_objet, "Copier l'objet"),
+    bloc("Mail", t.mail_corps, "Copier le mail"), bloc("Script d'appel", t.appel, "Copier le script")));
+  zoneTextes.append(el("button", {type: "button", className: "clair", textContent: "Voir", onclick: () => {
+    detail.hidden = !detail.hidden;
+    detail.hidden ? ouverts.delete(f.id) : ouverts.add(f.id);
+  }}));
+  return [rangee, detail];
+}
+
+for (const id of ["#filtre", "#filtremetier", "#filtrestatut", "#texte"]) $(id).oninput = afficher;
+$("#tous").onchange = e => {
+  for (const f of visibles) if (f.classe !== "vrai_site") e.target.checked ? coches.add(f.id) : coches.delete(f.id);
+  afficher();
+};
+$("#generer").onclick = () => {
+  const ids = visibles.filter(f => coches.has(f.id)).map(f => f.id);
+  ids.length ? faire(() => api("maquettes", {ids})) : dire("Coche d'abord au moins une ligne.");
+};
+$("#export").onclick = () => location.href = "/api/export?ids=" + visibles.map(f => f.id).join(",");
+$("#reglages").onsubmit = e => { e.preventDefault(); faire(() => api("reglages", Object.fromEntries(new FormData(e.target)))); };
+
+const demande = () => Object.fromEntries(new FormData($("#recherche")));
+$("#recherche").onsubmit = e => {
+  e.preventDefault();
+  faire(async () => {
+    const d = demande(), cout = await api("estimation", d);
+    if (!confirm(`Cette recherche fait jusqu'à ${cout.appels} appels à Google, soit environ ${String(cout.cout_dollars).replace(".", ",")} $ au plus (tarif indicatif, hors quota gratuit).\n\nLancer ?`))
+      return {message: "Recherche annulée, aucun appel."};
+    dire("Recherche et vérification des sites en cours…");
+    coches.clear();
+    return api("recherche", {...d, confirme: true});
+  });
+};
+$("#csv").onchange = async e => {
+  const fichier = e.target.files[0];
+  if (!fichier) return;
+  if (!$("#recherche").reportValidity()) { e.target.value = ""; return; }
+  const octets = await fichier.arrayBuffer();
+  let texte;
+  try { texte = new TextDecoder("utf-8", {fatal: true}).decode(octets); }
+  catch { texte = new TextDecoder("windows-1252").decode(octets); }
+  dire("Import et vérification des sites en cours…");
+  coches.clear();
+  await faire(() => api("import", {...demande(), csv: texte}));
+  e.target.value = "";
+};
+charger().catch(e => dire("Erreur : " + e.message));
+</script>
+</body>
+</html>
