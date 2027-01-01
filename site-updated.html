@@ -1805,15 +1805,45 @@ async function chargerVraiPronostic(){
       html+='<p style="margin:4px 0">Notre sélection : <strong>'+esc(res.selection)+'</strong></p>';
       html+='<p style="margin:4px 0">Arrivée officielle (top 5) : <strong>'+esc(res.arrivee)+'</strong></p>';
       html+='<p style="margin:4px 0">Chevaux de la sélection dans le top 5 : <strong>'+esc(res.chevaux_trouves)+'</strong> · Gagnant trouvé : <strong>'+esc(res.gagnant_trouve)+'</strong></p>';
+      html+='<div id="rapports-quinte"></div>';
       html+='<p style="margin:10px 0 0;font-size:12px;color:#777">Courses suivies depuis le lancement : '+esc(d.nb_courses_suivies)+'. Tous les résultats sont conservés, bons comme mauvais.</p>';
       html+='</div>';
     }
     html+='<p style="font-size:12px;color:#777;text-align:center">Pronostic généré automatiquement par intelligence artificielle, à titre indicatif et sans garantie de gain. Jeu interdit aux mineurs. Joueurs Info Service : 09 74 75 13 13.</p>';
     box.innerHTML=html;
     pronoCharge=true;
+    chargerRapports(res.date);
   }catch(e){
     titre.textContent='Pronostic du jour';
     box.innerHTML='<p style="text-align:center;color:#6B0F1A">Le pronostic n’est pas disponible pour le moment. Il est publié chaque matin vers 8h.</p>';
+  }
+}
+// ═══════════════════════════════
+// RAPPORTS PMU DU DERNIER QUINTÉ (rien ne s'affiche s'ils ne sont pas disponibles)
+// ═══════════════════════════════
+const URL_RAPPORTS='https://n8n.srv1241194.hstgr.cloud/webhook/rapports-quinte';
+async function chargerRapports(date){
+  const zone=document.getElementById('rapports-quinte');
+  const jour=String(date||'').replace(/\D/g,'');
+  if(!zone||jour.length!==8) return;
+  try{
+    const r=await fetch(URL_RAPPORTS+'?date='+jour,{cache:'no-store'});
+    if(!r.ok) return;
+    const d=await r.json();
+    if(!d.disponible||!Array.isArray(d.paris)) return;
+    const ajout=(parent,balise,style,texte)=>{const e=document.createElement(balise);e.style.cssText=style;if(texte!=null)e.textContent=texte;parent.appendChild(e);return e;};
+    ajout(zone,'h4','margin:16px 0 6px;color:#6B0F1A;font-family:Georgia,serif;font-size:17px','💶 Rapports PMU');
+    for(const p of d.paris){
+      const bloc=ajout(zone,'div','border-top:1px solid #eee;padding:8px 0');
+      ajout(bloc,'div','font-weight:bold;color:#222',p.pari+' (mise '+p.mise+')');
+      for(const l of p.lignes){
+        const ligne=ajout(bloc,'div','display:flex;justify-content:space-between;gap:12px;color:#444');
+        ajout(ligne,'span','',l.libelle);
+        ajout(ligne,'strong','white-space:nowrap',l.montant);
+      }
+    }
+  }catch(e){
+    // Sans réponse, le dernier résultat reste affiché sans les rapports.
   }
 }
 // ═══════════════════════════════
