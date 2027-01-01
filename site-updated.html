@@ -1777,7 +1777,8 @@ async function chargerVraiPronostic(){
     const d=await r.json();
     const p=d.pronostic||{}, res=d.dernier_resultat||{};
     titre.textContent='📅 Pronostic du '+(p.date||'—')+(p.course?' · '+p.course:'');
-    const sel=(p.selection||[]).map(n=>'<span style="display:inline-block;min-width:38px;padding:8px 10px;margin:3px;border-radius:50%;background:#6B0F1A;color:#fff;font-weight:bold;text-align:center">'+esc(n)+'</span>').join('');
+    const cinq=(String(p.texte||'').match(/COMBINAISON\s*:\s*([\d\s\-–—,]+)/i)||['',''])[1].split(/\D+/).filter(Boolean);
+    const sel=(cinq.length===5?cinq:(p.selection||[])).map(n=>'<span style="display:inline-block;min-width:38px;padding:8px 10px;margin:3px;border-radius:50%;background:#6B0F1A;color:#fff;font-weight:bold;text-align:center">'+esc(n)+'</span>').join('');
     let html='';
     html+='<div style="background:#fff;border:2px solid #C9A84C;border-radius:14px;padding:20px;margin-bottom:18px">';
     html+='<h2 style="margin:0 0 6px;color:#6B0F1A;font-family:Georgia,serif">🏆 Sélection du jour</h2>';
@@ -1802,9 +1803,14 @@ async function chargerVraiPronostic(){
       html+='<div style="background:#fff;border:1px solid #ddd;border-radius:14px;padding:18px;margin-bottom:18px">';
       html+='<h3 style="margin:0 0 10px;color:#6B0F1A;font-family:Georgia,serif">📊 Dernier résultat ('+esc(res.date)+')</h3>';
       html+='<p style="margin:4px 0">Course : <strong>'+esc(res.course)+'</strong></p>';
-      html+='<p style="margin:4px 0">Notre sélection : <strong>'+esc(res.selection)+'</strong></p>';
+      const combi=String(res.combinaison||'').split(/\D+/).filter(Boolean);
+      const arrives=String(res.arrivee||'').split(/\D+/).filter(Boolean);
+      const dans=combi.filter(n=>arrives.includes(n));
+      html+='<p style="margin:4px 0">Notre sélection : <strong>'+esc(res.combinaison||res.selection)+'</strong></p>';
+      if(res.outsider) html+='<p style="margin:4px 0">Outsider : <strong>'+esc(res.outsider)+'</strong></p>';
       html+='<p style="margin:4px 0">Arrivée officielle (top 5) : <strong>'+esc(res.arrivee)+'</strong></p>';
-      html+='<p style="margin:4px 0">Chevaux de la sélection dans le top 5 : <strong>'+esc(res.chevaux_trouves)+'</strong> · Gagnant trouvé : <strong>'+esc(res.gagnant_trouve)+'</strong></p>';
+      const trouves=(combi.length&&res.trouves_sur_5)?res.trouves_sur_5+(dans.length?' ('+dans.join(', ')+')':''):res.chevaux_trouves;
+      html+='<p style="margin:4px 0">Chevaux de la sélection dans le top 5 : <strong>'+esc(trouves)+'</strong> · Gagnant trouvé : <strong>'+esc(res.gagnant_trouve)+'</strong></p>';
       html+='<div id="rapports-quinte"></div>';
       html+='<p style="margin:10px 0 0;font-size:12px;color:#777">Courses suivies depuis le lancement : '+esc(d.nb_courses_suivies)+'. Tous les résultats sont conservés, bons comme mauvais.</p>';
       html+='</div>';
